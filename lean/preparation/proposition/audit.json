@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative reals fail the positivity condition. Sets of any cardinality other than seven fail the exact cardinality condition.",
+      "clause": "positive-seven-element-sets",
+      "conclusion": "Every A satisfying these hypotheses is subject to the negated conjunction of the two cardinality equalities.",
+      "definitions": "In §4, A is a subset of the chosen domain and has cardinality n. Finset ℝ represents such finite real sets and counts distinct elements.",
+      "dependencies": "The justification uses §4’s domain-dependent spectrum on p. 19 and the domain and input written explicitly in §5.2 on p. 25.",
+      "hypotheses": "The subscript R+ restricts all elements of A to strictly positive real numbers. The input 7 is implemented as A.card = 7.",
+      "nonvacuity": "The seven powers 2^0, 2^1, through 2^6 furnish a set of seven distinct strictly positive real numbers.",
+      "quantifiers": "Section 4 uses existence of A for membership. Its negation ranges universally over every candidate witness A in Finset ℝ.",
+      "scope_and_credit": "These hypotheses are those of Kevin O’Bryant’s single positive-real cell on p. 25, which leaves the common positive-integer spectrum as a separate domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choices x = y are permitted and yield 2x and x². Repeated values over multiple pairs are represented once in each Finset.",
+      "clause": "pointwise-cardinalities",
+      "conclusion": "The ordered pair in §4 lists |A+A| first and |AA| second, exactly matching the two coordinate tests in the Lean conjunction.",
+      "definitions": "Section 1 defines A+A and AA as the sets of x+y and xy for x,y ∈ A. The Pointwise Finset operations form these images and card counts their distinct values.",
+      "dependencies": "This clause uses §1 and §4 and the pointwise definitions from Mathlib.Algebra.Group.Pointwise.Finset.Basic, with operations on the real numbers.",
+      "hypotheses": "Both operands of each operation are the same seven-element positive-real set, and neither operation imposes an inequality between the operands.",
+      "nonvacuity": "For the seven powers of two, products are the thirteen powers with exponents 0 through 12, so the second coordinate test 13 is achievable.",
+      "quantifiers": "For each admissible A, a sum or product belongs to its respective image exactly when it is witnessed by two members x and y of A.",
+      "scope_and_credit": "These are O’Bryant’s actual set cardinalities. The source paper’s normalized quantities and finite search dataset serve other parts of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula permits any realized pair for which one coordinate differs. It makes the precise exclusion at (23, 13).",
+      "clause": "exclusion-of-ordered-pair",
+      "conclusion": "The §5.2 claim of non-membership is equivalent to ¬ ((A + A).card = 23 ∧ (A * A).card = 13) for each admissible A.",
+      "definitions": "Membership of the ordered pair (23, 13) requires both stated cardinality equalities to hold for the same witness A.",
+      "dependencies": "The logical equivalence uses the definition on p. 19 and the conjectural final sentence on p. 25. TrureTuring’s later theorem establishes the Lean target.",
+      "hypotheses": "The universal implication applies with strict positivity and exactly seven elements. The Lean target assumes no progression structure or bound on the elements.",
+      "nonvacuity": "Thirteen products occur for the seven powers of two. Simultaneous equality would require twenty-three sums for the very same set that has thirteen products.",
+      "quantifiers": "Unfolding spectrum membership gives an existential over sets meeting the domain, size and coordinate requirements. Its negation gives the universal implication.",
+      "scope_and_credit": "O’Bryant posed this one-cell conjecture. The subsequent proof is TrureTuring’s SumProductSevenPointCell.result at the pinned commit, and §5.7 asks different questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fca493a4cbd1091da060723e2a9be5209a1fc8cdae80f5a70e9163563be1b5e",
+  "repository": "lean4human/L4H-20261209-055434-155F-OBryantSevenPositiveRealSumProductCell",
+  "reviewer_operation": "site-review-PvTBRA6ioTYxE5_C-ujQ4tPrw8cxCPzW-tY5ZCt1P7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete registered assertion is the final sentence of §5.2 on p. 25 of arXiv:2411.08139v2. Section 4 on p. 19 defines membership by a witness A contained in the chosen domain with cardinality n and the indicated ordered pair (|A+A|, |AA|). Taking the positive real domain, n = 7 and pair (23, 13), the exclusion is logically equivalent to saying that every seven-element positive-real set fails the simultaneous equalities. Section 1 on p. 1 gives the set-valued operations, including the diagonal. The manuscript and Lean carry all of these conditions. The PDF first page identifies Kevin O’Bryant as the sole author and the arXiv revision as v2 dated March 16, 2025. The cell exclusion is conjectural in that version. The fixed TrureTuring proof is subsequent work.",
+  "source_digest": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d",
+  "target_id": "proposition"
+}
