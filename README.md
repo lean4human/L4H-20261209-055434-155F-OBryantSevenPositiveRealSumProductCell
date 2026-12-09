@@ -1,3 +1,20 @@
+# O’Bryant’s conjecture on the (23, 13) sum-product pair for seven positive reals
+
+## Original statement
+
+Prove or disprove O’Bryant’s assertion that for every finite set $A$ of seven strictly positive real numbers,
+$$\neg\bigl(|A+A|=23\ \land\ |AA|=13\bigr).$$
+
+## Source or original work
+
+Kevin O’Bryant, Visualizing the Sum-Product Conjecture, arXiv:2411.08139v2 (March 16, 2025), §5.2, p. 25.
+
+## Definitions and assumptions
+
+The sumset is $A+A=\{x+y:x,y\in A\}$ and the product set is $AA=\{xy:x,y\in A\}$. Cardinalities count distinct values, and pairs with $x=y$ are allowed.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
