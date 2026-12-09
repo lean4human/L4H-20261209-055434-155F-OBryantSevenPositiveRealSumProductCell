@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every finite set $A$ of seven strictly positive real numbers",
+      "id": "positive-seven-element-sets",
+      "lean_fragment": "∀ A : Finset ℝ, (∀ a ∈ A, 0 < a) → A.card = 7 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sumset is $A+A=\\{x+y:x,y\\in A\\}$ and the product set is $AA=\\{xy:x,y\\in A\\}$. Cardinalities count distinct values, and pairs with $x=y$ are allowed.",
+      "id": "pointwise-cardinalities",
+      "lean_fragment": "(A + A).card = 23 ∧ (A * A).card = 13",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\neg\\bigl(|A+A|=23\\ \\land\\ |AA|=13\\bigr).$$",
+      "id": "exclusion-of-ordered-pair",
+      "lean_fragment": "¬ ((A + A).card = 23 ∧ (A * A).card = 13)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f1d654111aa696d7c4b5d9bdc9d4795688d092e",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records exclusion of the specific ordered pair. The pinned TrureTuring theorem proves it by deriving at least twenty-four sums under the thirteen-product condition.",
+      "credit": "Kevin O’Bryant proposed the exclusion in §5.2 of arXiv:2411.08139v2. The later Lean proof is credited to TrureTuring at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Thirteen is the least possible number of products for seven positive reals. The question asks whether twenty-three distinct sums occur at that product cardinality.",
+      "statement": "Prove or disprove O’Bryant’s assertion that for every finite set $A$ of seven strictly positive real numbers,\n$$\\neg\\bigl(|A+A|=23\\ \\land\\ |AA|=13\\bigr).$$",
+      "title": "O’Bryant’s conjecture on the (23, 13) sum-product pair for seven positive reals"
+    },
+    "zh": {
+      "contribution": "形式目标刻画这一指定有序对的排除。TrureTuring 的固定定理证明积集基数为十三时和集至少有二十四个元素，从而证明该目标。",
+      "credit": "Kevin O’Bryant 在 arXiv:2411.08139v2 第 5.2 节提出该排除断言。后续 Lean 证明归功于固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 TrureTuring 项目。",
+      "motivation": "七个正实数所形成的不同乘积最少有十三个。原题问在恰有十三个乘积时，是否可能恰有二十三个不同的和。",
+      "statement": "证明或否证 O’Bryant 的断言。对每个恰含七个严格为正的实数的有限集 $A$，\n$$\\neg\\bigl(|A+A|=23\\ \\land\\ |AA|=13\\bigr).$$",
+      "title": "O’Bryant 关于七元素正实数集的和积对 (23, 13) 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-055434-155F-OBryantSevenPositiveRealSumProductCell",
+  "review_scope": {
+    "boundary_cases": "The positivity test is strict and the size test is exact. All pairs from A × A contribute, including diagonal pairs. The excluded cell uses equality at both coordinates.",
+    "correspondence": {
+      "conclusion": "The assertion excludes simultaneous equalities |A+A| = 23 and |AA| = 13 for every admissible A. The sum cardinality is the first coordinate and the product cardinality is the second.",
+      "correspondence": "A point belongs to the spectrum exactly when a set with the given domain, size and pair cardinalities exists. Negating this existential is equivalent to the universal conditional and negated conjunction in Target.lean.",
+      "definitions": "Section 4, p. 19, defines the domain-dependent spectrum from the ordered cardinality pair (|A+A|, |AA|). The pointwise finite-set operations implement the sum and product sets of §1, p. 1.",
+      "hypotheses": "The witnesses for spectrum membership are sets of exactly seven strictly positive real numbers. Lean uses Finset ℝ with universal strict positivity on its members and A.card = 7.",
+      "reviewer": "site-review-PvTBRA6ioTYxE5_C-ujQ4tPrw8cxCPzW-tY5ZCt1P7c",
+      "scope": "The target is the single ordered pair in §5.2’s last sentence. The domain-comparison proposals and general union formula in §5.2 and the minimum and minimizer questions in §5.7 have their own mathematical statements.",
+      "source_statement": "The final sentence of §5.2, p. 25, of Kevin O’Bryant’s arXiv:2411.08139v2 conjectures that (23, 13) is absent from the seven-element positive-real spectrum."
+    },
+    "dependencies": "The correspondence uses the pointwise definitions of §1, p. 1, the domain notation of §4, p. 19, and the exclusion of §5.2, p. 25. The frozen Lean file imports Mathlib pointwise Finset operations and real arithmetic.",
+    "domains": "The ambient type is ℝ with each member constrained by 0 < a. Finset encodes a finite set of distinct values, and its natural-valued card fixes the size at seven.",
+    "nonvacuity": "For A = {2^i : 0 ≤ i ≤ 6}, the hypotheses hold and the exponent sums 0 through 12 yield thirteen distinct products. Its twenty-eight unordered pair sums are distinct by their binary expansions.",
+    "preparer": "site-publication-5f1d654111aa696d7c4b5d9bdc9d4795688d092e",
+    "reviewer": "site-review-PvTBRA6ioTYxE5_C-ujQ4tPrw8cxCPzW-tY5ZCt1P7c",
+    "source_sha256": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d",
+    "target_digest": "579866cafe60da74b157f7bc787e6dbdfc307958e4de73fb04f1167947faa1ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin O’Bryant"
+    ],
+    "locator": "§5.2 “Varying the Domain”, p. 25 (PDF page 25), final sentence. “We believe that (23, 13) is not in SPP_{R+}(7).” The domain-dependent notation is defined in §4, p. 19.",
+    "path": "README.md",
+    "prior_credit": "Kevin O’Bryant posed the cell exclusion in §5.2 of the cited paper. The TrureTuring project proved the exact exclusion in Lean as D5.S3.Arith.SumProductSevenPointCell.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "5f1d654111aa696d7c4b5d9bdc9d4795688d092e",
+    "sha256": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d"
+  },
+  "source_digest": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d",
+  "sources": {
+    "README.md": {
+      "sha256": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Finset.Basic\nimport Mathlib.Basic.Real.Basic\n\nopen scoped Pointwise\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : Finset ℝ, (∀ a ∈ A, 0 < a) → A.card = 7 →\n    ¬ ((A + A).card = 23 ∧ (A * A).card = 13)\n",
+    "state": "preparing",
+    "target_digest": "579866cafe60da74b157f7bc787e6dbdfc307958e4de73fb04f1167947faa1ab"
+  },
+  "target_id": "proposition"
+}

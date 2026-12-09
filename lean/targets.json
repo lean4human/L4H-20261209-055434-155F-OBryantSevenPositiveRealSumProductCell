@@ -24,6 +24,30 @@
           "value": "十三是七元素正实数集的积集基数的最小可能值。本题询问在和积谱的这条边界上，是否可能出现基数为二十三的和集。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity test is strict and the size test is exact. All pairs from A × A contribute, including diagonal pairs. The excluded cell uses equality at both coordinates.",
+        "correspondence": {
+          "conclusion": "The assertion excludes simultaneous equalities |A+A| = 23 and |AA| = 13 for every admissible A. The sum cardinality is the first coordinate and the product cardinality is the second.",
+          "correspondence": "A point belongs to the spectrum exactly when a set with the given domain, size and pair cardinalities exists. Negating this existential is equivalent to the universal conditional and negated conjunction in Target.lean.",
+          "definitions": "Section 4, p. 19, defines the domain-dependent spectrum from the ordered cardinality pair (|A+A|, |AA|). The pointwise finite-set operations implement the sum and product sets of §1, p. 1.",
+          "hypotheses": "The witnesses for spectrum membership are sets of exactly seven strictly positive real numbers. Lean uses Finset ℝ with universal strict positivity on its members and A.card = 7.",
+          "reviewer": "site-review-PvTBRA6ioTYxE5_C-ujQ4tPrw8cxCPzW-tY5ZCt1P7c",
+          "scope": "The target is the single ordered pair in §5.2’s last sentence. The domain-comparison proposals and general union formula in §5.2 and the minimum and minimizer questions in §5.7 have their own mathematical statements.",
+          "source_statement": "The final sentence of §5.2, p. 25, of Kevin O’Bryant’s arXiv:2411.08139v2 conjectures that (23, 13) is absent from the seven-element positive-real spectrum."
+        },
+        "dependencies": "The correspondence uses the pointwise definitions of §1, p. 1, the domain notation of §4, p. 19, and the exclusion of §5.2, p. 25. The frozen Lean file imports Mathlib pointwise Finset operations and real arithmetic.",
+        "domains": "The ambient type is ℝ with each member constrained by 0 < a. Finset encodes a finite set of distinct values, and its natural-valued card fixes the size at seven.",
+        "evidence": {
+          "audit_sha256": "1a15f633859a12a85142a2ee0bc47106b7db09e3099f43d347421c104b59cf33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fca493a4cbd1091da060723e2a9be5209a1fc8cdae80f5a70e9163563be1b5e"
+        },
+        "nonvacuity": "For A = {2^i : 0 ≤ i ≤ 6}, the hypotheses hold and the exponent sums 0 through 12 yield thirteen distinct products. Its twenty-eight unordered pair sums are distinct by their binary expansions.",
+        "preparer": "site-publication-5f1d654111aa696d7c4b5d9bdc9d4795688d092e",
+        "reviewer": "site-review-PvTBRA6ioTYxE5_C-ujQ4tPrw8cxCPzW-tY5ZCt1P7c",
+        "source_sha256": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d",
+        "target_digest": "579866cafe60da74b157f7bc787e6dbdfc307958e4de73fb04f1167947faa1ab"
+      },
       "source": {
         "authors": [
           "Kevin O’Bryant"
@@ -34,7 +58,7 @@
         "revision": "5f1d654111aa696d7c4b5d9bdc9d4795688d092e",
         "sha256": "809a9d913a57febedcf7f9a8543810279215d9108962d9810eee5af5e044047d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "579866cafe60da74b157f7bc787e6dbdfc307958e4de73fb04f1167947faa1ab"
     }
   }
